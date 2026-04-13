@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Result</title>
+
+<style>
+body { 
+    font-family: Arial; 
+    background:#f4f9ff; 
+    text-align:center; 
+}
+
+.card {
+    background:white;
+    padding:20px;
+    margin:40px auto;
+    width:60%;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.bar-container {
+    width:80%;
+    margin:auto;
+    background:#ddd;
+    border-radius:5px;
+}
+
+.bar {
+    padding:5px;
+    color:white;
+    border-radius:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="card">
+
+<h2>Diabetic Retinopathy Report</h2>
+
+<p><b>Patient:</b> {{ patient_name }}</p>
+<p><b>Date:</b> {{ date }}</p>
+
+<img src="{{ url_for('static', filename='uploads/' + filename) }}" width="250">
+
+<h3 style="color:#007BFF;">Prediction: {{ label }}</h3>
+
+<!-- 🔥 NEW: Risk Level -->
+<h3 style="
+color:
+{% if risk == 'Low Risk' %}green
+{% elif risk == 'Medium Risk' %}orange
+{% else %}red
+{% endif %}
+">
+Risk Level: {{ risk }}
+</h3>
+
+<h4>Confidence</h4>
+
+<div class="bar-container">
+    <div class="bar" style="
+        width:{{ confidence }}%;
+        background:
+        {% if confidence > 80 %}green
+        {% elif confidence > 50 %}orange
+        {% else %}red
+        {% endif %}
+    ">
+        {{ confidence }}%
+    </div>
+</div>
+
+<hr>
+
+<h3>Top Predictions</h3>
+
+{% for item in top_predictions %}
+<p>{{ item[0] }} - {{ item[1]|round(2) }}%</p>
+{% endfor %}
+
+<hr>
+
+<h3>Medical Description</h3>
+
+{% if label == "No DR" %}
+<p>Healthy retina with no abnormalities.</p>
+{% elif label == "Mild" %}
+<p>Early stage with microaneurysms.</p>
+{% elif label == "Moderate" %}
+<p>Presence of hemorrhages and exudates.</p>
+{% elif label == "Severe" %}
+<p>Severe retinal damage detected.</p>
+{% elif label == "Proliferative" %}
+<p>Advanced stage with abnormal vessel growth.</p>
+{% endif %}
+
+<hr>
+
+<!-- 🔥 UPDATED: Clinical Suggestion -->
+<h3>Clinical Suggestion</h3>
+<p>{{ suggestion }}</p>
+
+<br>
+
+<a href="/dashboard">Upload Another Image</a>
+
+<br><br>
+
+<!-- 🔥 FIXED DOWNLOAD LINK -->
+<a href="/download/{{ filename }}?name={{ patient_name }}&age={{ age }}&label={{ label }}&confidence={{ confidence }}&risk={{ risk }}&suggestion={{ suggestion }}&probs={% for p in top_predictions %}{{ p[0] }} - {{ p[1]|round(2) }}%|{% endfor %}">
+    <button>Download Report</button>
+</a>
+
+</div>
+
+</body>
+</html>

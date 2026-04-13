@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Graphs</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body style="text-align:center; font-family:Arial; background:#f4f9ff;">
+
+<h2>Prediction Distribution</h2>
+
+<canvas id="myChart" width="400" height="200"></canvas>
+
+<script>
+const data = {
+    labels: ["No DR", "Mild", "Moderate", "Severe", "Proliferative"],
+    datasets: [{
+        label: "Cases",
+        data: [
+            {{ counts["No DR"] }},
+            {{ counts["Mild"] }},
+            {{ counts["Moderate"] }},
+            {{ counts["Severe"] }},
+            {{ counts["Proliferative"] }}
+        ]
+    }]
+};
+
+new Chart(document.getElementById("myChart"), {
+    type: "bar",
+    data: data
+});
+</script>
+
+<br><br>
+
+<a href="/dashboard">⬅ Back</a>
+
+</body>
+</html>

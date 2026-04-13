@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>About</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #eef5ff;
+    margin: 0;
+}
+
+/* Container */
+.container {
+    width: 70%;
+    margin: 50px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+/* Headings */
+h2 {
+    text-align: center;
+    color: #2c3e50;
+}
+
+h3 {
+    color: #34495e;
+    margin-top: 20px;
+}
+
+/* Paragraph */
+p {
+    line-height: 1.6;
+    color: #555;
+}
+
+/* List */
+ul {
+    padding-left: 20px;
+}
+
+li {
+    margin: 8px 0;
+}
+
+/* Button (optional navigation) */
+.back-btn {
+    display: block;
+    width: 150px;
+    margin: 20px auto;
+    padding: 10px;
+    text-align: center;
+    background: #3498db;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.back-btn:hover {
+    background: #2980b9;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- OPTIONAL NAVBAR (only if file exists) -->
+{% if false %}
+{% include 'navbar.html' %}
+{% endif %}
+
+<div class="container">
+
+<h2>About Project</h2>
+
+<p>
+Diabetic Retinopathy is a serious eye disease caused by diabetes that can lead to blindness if not detected early. Early diagnosis and timely treatment are essential to prevent vision loss.
+</p>
+
+<p>
+This project uses a <b>Hybrid CNN-MLP deep learning model</b> to analyze retinal fundus images and classify the severity of diabetic retinopathy accurately and efficiently.
+</p>
+
+<h3>Key Features</h3>
+
+<ul>
+<li>AI-based retinal image classification</li>
+<li>Prediction with confidence score</li>
+<li>Medical explanation and recommendation</li>
+<li>Graph visualization of predictions</li>
+<li>PDF report generation</li>
+</ul>
+
+<h3>Objective</h3>
+
+<p>
+The main objective of this project is to assist in the early detection of diabetic retinopathy using artificial intelligence and provide a reliable diagnostic support tool for healthcare professionals.
+</p>
+
+<a href="/dashboard" class="back-btn">Go to Dashboard</a>
+
+</div>
+
+</body>
+</html>

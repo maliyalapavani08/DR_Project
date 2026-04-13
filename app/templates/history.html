@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>History</title>
+
+<style>
+body { font-family: Arial; text-align:center; background:#f4f9ff; }
+
+table {
+    margin:auto;
+    border-collapse: collapse;
+    width:70%;
+    background:white;
+}
+
+th, td {
+    padding:10px;
+    border:1px solid #ddd;
+}
+
+th {
+    background:#3498db;
+    color:white;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Patient History</h2>
+
+<table>
+<tr>
+<th>Name</th>
+<th>Prediction</th>
+<th>Confidence</th>
+<th>Date</th>
+</tr>
+
+{% for r in records %}
+<tr>
+<td>{{ r.name }}</td>
+<td>{{ r.label }}</td>
+<td>{{ r.confidence }}</td>
+<td>{{ r.date }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<br><br>
+
+<a href="/dashboard">⬅ Back</a>
+
+</body>
+</html>

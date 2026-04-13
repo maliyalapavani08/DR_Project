@@ -1,0 +1,18 @@
+# Ignore dataset (very large)
+dataset/
+
+# Ignore virtual environment
+dr_env/
+
+# Ignore ML model files
+*.h5
+*.pt
+*.pth
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store
+Thumbs.db

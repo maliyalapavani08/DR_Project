@@ -1,0 +1,19 @@
+body{
+background:#f4f7fb;
+font-family:Arial;
+}
+
+.navbar{
+box-shadow:0px 2px 10px rgba(0,0,0,0.1);
+}
+
+.card{
+border-radius:15px;
+}
+
+.result-box{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0px 0px 15px rgba(0,0,0,0.1);
+}
